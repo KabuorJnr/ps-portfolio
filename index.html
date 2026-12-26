@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rooney Odhiambo · Projects</title>
+<meta name="description" content="The projects of Rooney Odhiambo, a developer and founder in Nairobi: EduOne and Edu1Labs, Kabuor ERP, Kabuor Dine, Kabuor Calibre, Kabuor Shops, BloodBridge and ChamaOne.">
+<meta name="theme-color" content="#0b0d16">
+<meta property="og:title" content="Rooney Odhiambo · Projects">
+<meta property="og:description" content="Eight projects, set up like a games console. Pick one and press play.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="art" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+
+<main>
+  <section id="start" aria-labelledby="start-title">
+    <img class="brand" src="img/logo-kabuor.svg" alt="Kabuor Technologies" width="708" height="170">
+    <p class="clock" data-clock></p>
+    <div class="start-head">
+      <p class="hello">Rooney Odhiambo, developer and founder in Nairobi</p>
+      <h1 id="start-title">Pick a Project and Press Play</h1>
+      <p class="start-line" id="start-line" role="status"></p>
+    </div>
+    <div class="orbs" id="orbs" role="group" aria-label="Projects"></div>
+    <div class="start-foot">
+      <button class="round" data-do="mute"></button>
+      <button class="text-btn" data-do="about">About me</button>
+      <button class="round" data-do="rest" aria-label="Power off the screen" title="Power off the screen"></button>
+    </div>
+  </section>
+
+  <section id="home" aria-label="Portfolio home" hidden>
+    <header class="top">
+      <nav class="tabs" aria-label="Sections">
+        <button data-do="projects">Projects</button>
+        <button data-do="about">About</button>
+      </nav>
+      <div class="tools">
+        <button class="icon" data-do="mute"></button>
+        <button class="icon hide-s" data-do="keys" aria-label="Keyboard guide" title="Keyboard guide"></button>
+        <button class="icon" data-do="quick" aria-label="Quick menu" title="Quick menu"></button>
+        <button class="avatar" data-do="about" aria-label="About Rooney" title="About Rooney"><img src="img/rooney.webp" alt="" width="320" height="320"></button>
+        <p class="clock" data-clock></p>
+      </div>
+    </header>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <div class="row" id="row"><div class="track" id="track" role="toolbar" aria-label="Projects, use the left and right arrow keys"></div><p class="tile-name" id="tile-name" aria-hidden="true"></p></div>
+    <div class="stage" id="stage"></div>
+  </section>
+</main>
+
+<div class="hints" id="hints" aria-hidden="true"></div>
+<button id="pad-toggle" class="round" data-do="pad" aria-expanded="false" aria-controls="pad"></button>
+<div id="pad" aria-hidden="true" hidden>
+  <div class="dpad">
+    <span data-pad="up"></span><span data-pad="left"></span><i></i><span data-pad="right"></span><span data-pad="down"></span>
+  </div>
+  <div class="pad-mid"><span data-pad="quick">Menu</span><span data-pad="options">Options</span><span data-pad="hide">Hide</span></div>
+  <div class="pad-act"><span class="pad-back" data-pad="back">Back</span><span class="pad-open" data-pad="open">Open</span></div>
+</div>
+
+<dialog id="viewer" aria-label="Screenshots"></dialog>
+<dialog id="options" aria-label="Options"></dialog>
+<dialog id="quick" aria-label="Quick menu"></dialog>
+<dialog id="keys" aria-labelledby="keys-title"></dialog>
+<dialog id="rest" aria-label="Screen off"><button data-do="wake"><span>Screen off</span>Press any key or tap to wake</button></dialog>
+<p class="toast" id="toast" role="status"></p>
+
+<noscript><style>.nojs { display: block !important; }</style></noscript>
+<div class="nojs">
+    <h1>Rooney Odhiambo</h1>
+    <p>The full page could not load. <a href="">Try again</a>, or go straight to a project:</p>
+    <ul>
+      <li><a href="https://www.edu1app.tech/labs">Edu1Labs, free 3D science labs</a></li>
+      <li><a href="https://erp.kabuor-technologies.company">Kabuor ERP</a></li>
+      <li><a href="https://dine.kabuor-technologies.company">Kabuor Dine</a></li>
+      <li><a href="https://calibre.kabuor-technologies.company">Kabuor Calibre</a></li>
+      <li><a href="https://kabuor-technologies.company/#products">Kabuor Shops</a></li>
+      <li><a href="https://chama-one-ten.vercel.app">ChamaOne</a></li>
+      <li><a href="https://github.com/KabuorJnr/whalai">whalai, my fork of Piko Pi Agent</a></li>
+    </ul>
+    <p><a href="mailto:rooneykabuor2004@gmail.com">Email me</a></p>
+</div>
+<script src="projects.js" onerror="document.body.classList.add('failed')"></script>
+<script src="sound.js"></script>
+<script src="app.js" onerror="document.body.classList.add('failed')"></script>
+</body>
+</html>
