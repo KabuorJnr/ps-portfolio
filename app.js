@@ -49,7 +49,7 @@ let at = { screen: 'start', id: PROJECTS[0].id, detail: false }; // the one sour
 let recent = store.get('rk-recent');
 
 // The welcome screen opens on the first project, placed in the middle of the row.
-const ORBS = [1, 2, 3, 0, 4, 5, 6, 7].map((i) => PROJECTS[i]);
+const ORBS = PROJECTS.slice(1); ORBS.splice(ORBS.length >> 1, 0, PROJECTS[0]);
 $('#orbs').innerHTML = ORBS.map((p, i) => `<button class="orb" data-orb="${p.id}" style="--i:${i};--c1:${p.orb[0]};--c2:${p.orb[1]}"><i>${logo(p)}</i><span>${p.short}</span></button>`).join('');
 track.innerHTML = TILES.map((t) => `<button class="tile ${t.glyph ? 'sys' : 'plate'}" ${t.project ? plate(t.project) : ''} data-tile="${t.id}" aria-label="${t.name}${t.project ? ', ' + t.project.status : ''}">${t.project ? logo(t.project) : ic(t.glyph)}</button>`).join('');
 $('#hints').innerHTML = '<span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span><span><kbd>Enter</kbd> Select</span><span><kbd>Esc</kbd> Back</span><span><kbd>O</kbd> Options</span><span><kbd>M</kbd> Mute</span><span><kbd>?</kbd> All keys</span>';
@@ -69,14 +69,14 @@ const projectView = (p) => `
     <section class="panel"><h3>${ic('info')}About</h3><p>${p.about}</p><ul>${p.points.map((x) => `<li>${x}</li>`).join('')}</ul></section>
     <section class="panel"><h3>${ic('user')}My part</h3><p>${p.role}</p><ul class="chips" aria-label="Built with">${p.stack.map((x) => `<li>${x}</li>`).join('')}</ul>
       <p class="code">${[p.repo ? ext(p.repo, '', 'Read the code on GitHub') : p.code, p.more && ext(p.more.href, '', p.more.label)].filter(Boolean).join('<br>')}</p></section>
-    <section class="panel"><h3>${ic('image')}Screenshots</h3><div class="shots">${p.shots.slice(0, 4).map((s, i) => `<button class="shot" data-shot="${i}" aria-label="Screenshot ${i + 1} of ${p.shots.length}: ${s.cap}"><img src="${s.src}" alt="" loading="lazy" width="${s.w}" height="${s.h}"></button>`).join('')}</div></section>
+    <section class="panel"><h3>${ic('image')}Pictures</h3><div class="shots">${p.shots.slice(0, 4).map((s, i) => `<button class="shot" data-shot="${i}" aria-label="Picture ${i + 1} of ${p.shots.length}: ${s.cap}"><img src="${s.src}" alt="" loading="lazy" width="${s.w}" height="${s.h}"></button>`).join('')}</div></section>
   </div>`;
 
 const exploreView = () => {
   const r = PROJECTS.find((p) => p.id === recent);
   return `<h2 class="big">Welcome. I build software in Nairobi.</h2><div class="bento">
     <div class="side">
-      <div class="panel"><div class="nums"><span><b>${PROJECTS.length}</b>projects</span><span><b>${PROJECTS.filter((p) => p.status === 'Live').length}</b>live</span><span><b>${PROJECTS.filter((p) => p.repo).length}</b>open source</span></div></div>
+      <div class="panel"><div class="nums"><span><b>${PROJECTS.length}</b>projects</span><span><b>${PROJECTS.filter((p) => p.status === 'Live').length}</b>live</span><span><b>${PROJECTS.filter((p) => p.repo).length}</b>with public code</span></div></div>
       <button class="panel" data-do="about"><b>About me</b><p>Student, founder and developer.</p></button>
       ${r ? `<button class="panel" data-open="${r.id}"><b>Last viewed</b><p>${r.name}</p></button>` : ''}
       <div class="panel"><b id="pad-state">${padName ? 'Controller connected' : 'No controller'}</b><p>${padName ? 'Use the stick or D-pad.' : 'Plug in a gamepad and it just works.'}</p></div>
@@ -111,7 +111,7 @@ function art(p) {
     if (!p) return;
     const a = p.art, el = document.createElement('div'), img = (src, cls = '') => `<img src="${src}" class="${cls}" alt="">`;
     el.className = 'scene ' + { full: 'full', screens: 'screens', phones: 'phones', }[a.kind]; el.style.setProperty('--tint', p.tint);
-    el.innerHTML = a.kind === 'full' ? img(a.src) : a.kind === 'screens' ? img(a.desk, 'd') + img(a.phone, 'p')
+    el.innerHTML = a.kind === 'full' ? img(a.src) : a.kind === 'screens' ? img(a.desk, 'd') + (a.phone ? img(a.phone, 'p') : '')
       : a.phones.map((s, i) => img(s, `p ${a.phones.length === 1 ? 'solo' : 'p' + i}`)).join('');
     const show = () => box.append(el); // wait for the picture, so it never pops in half-drawn; give up waiting after a moment
     Promise.race([Promise.all($$('img', el).map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 900))]).then(() => { if (current()?.project === p && at.screen === 'home') show(); });
@@ -199,15 +199,15 @@ const closeAll = () => $$('dialog[open]').forEach((d) => d.close());
 
 function viewer(i) {
   const s = current().project.shots, n = s.length; shot = (i + n) % n; const x = s[shot];
-  const d = open('viewer', `<div class="view"><header><p>${current().name} · ${shot + 1} of ${n}</p><button class="round" data-do="close" aria-label="Close screenshots" title="Close">${ic('close')}</button></header>
+  const d = open('viewer', `<div class="view"><header><p>${current().name} · ${shot + 1} of ${n}</p><button class="round" data-do="close" aria-label="Close pictures" title="Close">${ic('close')}</button></header>
     <figure><img src="${x.src}" alt="${x.cap}" width="${x.w}" height="${x.h}"></figure>
-    <footer><button class="round" data-step="-1" aria-label="Previous screenshot" title="Previous">${ic('left')}</button><p role="status">${x.cap}</p><button class="round" data-step="1" aria-label="Next screenshot" title="Next">${ic('right')}</button></footer></div>`);
+    <footer><button class="round" data-step="-1" aria-label="Previous picture" title="Previous">${ic('left')}</button><p role="status">${x.cap}</p><button class="round" data-step="1" aria-label="Next picture" title="Next">${ic('right')}</button></footer></div>`);
   $('[data-step="1"]', d).focus();
 }
 function options() {
   const p = current()?.project; if (!p || at.screen !== 'home') return Sound.play('bump');
   open('options', `<h2>${p.name}</h2>${p.live ? ext(p.live.href, 'item', p.live.label) : ''}${p.more ? ext(p.more.href, 'item', p.more.label) : ''}${p.repo ? ext(p.repo, 'item', 'Read the code on GitHub') : ''}
-    <button class="item" data-shot="0">See screenshots</button><button class="item" data-do="copy">Copy link to this project</button><button class="item" data-do="close">Close</button>`);
+    <button class="item" data-shot="0">See pictures</button><button class="item" data-do="copy">Copy link to this project</button><button class="item" data-do="close">Close</button>`);
 }
 function quick() {
   const r = PROJECTS.find((p) => p.id === recent) || PROJECTS[0], q = (d, i, l, x = '') => `<button class="qb" data-do="${d}" ${x}><i>${ic(i)}</i>${l}</button>`;

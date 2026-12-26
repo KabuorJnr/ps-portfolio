@@ -48,9 +48,9 @@ h1 { font-weight: 300; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.15; l
 .start-line { color: var(--soft); min-height: 1.5em; }
 @keyframes up { from { opacity: 0; transform: translateY(16px); } }
 .orbs { align-self: center; display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 2vw, 26px); padding: 28px 0 60px; }
-.orb { --d: clamp(74px, 9vw, 112px); width: var(--d); text-align: center; color: var(--soft); animation: up .55s var(--out) both; animation-delay: calc(80ms + var(--i) * 45ms); outline-offset: 8px; border-radius: 16px; transition: width .45s var(--spring); }
+.orb { --d: clamp(64px, 7.6vw, 108px); width: var(--d); text-align: center; color: var(--soft); animation: up .55s var(--out) both; animation-delay: calc(80ms + var(--i) * 45ms); outline-offset: 8px; border-radius: 16px; transition: width .45s var(--spring); }
 .orb i { display: grid; place-items: center; width: var(--d); height: var(--d); margin: 24px auto 14px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 34% 16%, rgba(255, 255, 255, .26), transparent 46%), linear-gradient(160deg, var(--c1), var(--c2) 85%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -8px 20px rgba(0, 0, 0, .16); transition: width .45s var(--spring), height .45s var(--spring), margin .45s var(--spring), box-shadow .3s; }
-.orb span { font-size: 15px; line-height: 1.25; display: block; }
+.orb span { font-size: 15px; line-height: 1.25; display: block; margin-inline: -7px; }
 .orb.on { width: calc(var(--d) * 1.5); color: #fff; }
 .orb.on i { width: calc(var(--d) * 1.45); height: calc(var(--d) * 1.45); margin: 0 auto 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4), 0 0 0 5px var(--bg), 0 0 0 7px rgba(255, 255, 255, .85), 0 0 54px color-mix(in srgb, var(--c1), transparent 45%); }
 .orb:focus-visible { outline: none; }
@@ -152,7 +152,6 @@ h2.big { font-weight: 300; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; 
 .card { position: relative; border-radius: 14px; overflow: hidden; min-height: 150px; text-align: left; background: linear-gradient(150deg, color-mix(in srgb, var(--tint), #8fa0d8 26%), var(--tint) 75%); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); transition: transform .3s var(--spring); }
 .card:hover { transform: scale(1.02); }
 .card:nth-of-type(1) { grid-row: span 2; }
-.card:nth-of-type(6) { grid-column: span 2; }
 .card .plate { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
 .card:nth-of-type(1) .plate { width: 112px; height: 112px; border-radius: 26px; }
 .card span { font-weight: 600; }
@@ -262,7 +261,7 @@ dialog[open] { animation: up .28s var(--out); }
   .screens .d { width: 118vw; left: 6%; top: 19%; } .screens .p { width: 25vw; right: 7%; top: 21%; border-width: 4px; border-radius: 16px; }
   .full img { height: 56%; object-position: 55% 40%; }
   .phones .p { width: 36vw; top: 19%; border-width: 4px; border-radius: 18px; } .phones .p0 { right: 48%; top: 22%; } .phones .p1 { right: 8%; } .phones .p.solo { right: 10%; }
-  .bento { grid-template-columns: 1fr 1fr; } .bento .side { grid-column: 1/-1; grid-row: auto; order: 2; } .card { min-height: 130px; } .card:nth-of-type(6) { grid-column: auto; } .card:last-of-type { grid-column: 1/-1; } .card:nth-of-type(1) { grid-column: 1/-1; grid-row: auto; min-height: 180px; }
+  .bento { grid-template-columns: 1fr 1fr; } .bento .side { grid-column: 1/-1; grid-row: auto; order: 2; } .card { min-height: 130px; } .card:nth-of-type(1) { grid-column: 1/-1; grid-row: auto; min-height: 180px; }
   .about { grid-template-columns: 1fr; gap: 18px; } .about > img { width: 120px; } .about .panels { grid-template-columns: 1fr; }
   #pad-toggle { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
   .pad-on #pad-toggle { display: none; }

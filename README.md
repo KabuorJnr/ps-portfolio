@@ -26,4 +26,5 @@ Then open http://127.0.0.1:5190.
 - Layout and feel inspired by [lunchconsole.com](https://lunchconsole.com/). The code, artwork and sounds here are new.
 - Font: [Onest](https://github.com/simpals/onest), SIL Open Font License (`fonts/OFL-Onest.txt`).
 - whalai is a fork of [Piko Pi Agent](https://github.com/Blackie360/piko-pi-agent) by Felix Jumason (MIT). Its logo and screens are from that project.
+- The Northwind pictures are redrawn from the Power BI report’s layout, formulas and sample data. They are not screenshots.
 - Map tiles in the BloodBridge screenshots: © OpenStreetMap contributors.
